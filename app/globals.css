@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-serif-tc: var(--font-serif-tc);
+  --font-sans-tc: var(--font-sans-tc);
+  --font-source-sans: var(--font-source-sans);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Version A: Tibetan Earth */
+  --color-a-terracotta: #BA5B49;
+  --color-a-terracotta-dark: #9A4A3B;
+  --color-a-blue: #9AAAD4;
+  --color-a-ochre: #B09B4A;
+  --color-a-sage: #A5C8B0;
+  --color-a-stone: #EDEAE4;
+  --color-a-bg: #F9F6F2;
+  --color-a-footer: #2C2A25;
+
+  /* Version B: Golden Institutional */
+  --color-b-gold: #E8C840;
+  --color-b-gold-dark: #D4B535;
+  --color-b-navy: #00438C;
+  --color-b-navy-dark: #002F63;
+  --color-b-cream: #FDF8ED;
+  --color-b-footer: #00438C;
+
+  /* Version C: Gentle Contemporary */
+  --color-c-sage: #C0D695;
+  --color-c-terracotta: #BA5B49;
+  --color-c-pink: #F6BEC8;
+  --color-c-yellow: #FEDC5E;
+  --color-c-steel: #9AA7B1;
+  --color-c-bg: #EBEEE8;
+  --color-c-footer: #4A5560;
+
+  /* Shared */
+  --color-text: #353432;
+  --color-text-muted: #6B7280;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text);
+  background-color: #ffffff;
+  font-family: var(--font-sans-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+/* Full-width Chinese punctuation */
+:lang(zh) {
+  font-feature-settings: "halt" 1;
 }
