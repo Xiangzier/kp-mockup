@@ -35,12 +35,150 @@
   /* Shared */
   --color-text: #353432;
   --color-text-muted: #6B7280;
+
+  /* Semantic tokens for shadcn-derived components */
+  --color-background: #ffffff;
+  --color-foreground: #353432;
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #6b7280;
+  --color-border: #e5e5e5;
+  --color-card: #ffffff;
+  --color-ring: #353432;
+  --color-primary: #353432;
+  --color-primary-foreground: #ffffff;
+
+  /* Animation */
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 body {
   color: var(--color-text);
   background-color: #ffffff;
   font-family: var(--font-sans-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+/* Animations */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slide-in-from-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slide-in-from-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slide-in-from-top {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slide-in-from-bottom {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slide-out-to-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes slide-out-to-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes slide-out-to-top {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+@keyframes slide-out-to-bottom {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes fade-in-0 {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out-0 {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes zoom-in-95 {
+  from { transform: scale(0.95); }
+  to { transform: scale(1); }
+}
+
+@keyframes zoom-out-95 {
+  from { transform: scale(1); }
+  to { transform: scale(0.95); }
+}
+
+/* Radix animation utilities */
+[data-state="open"] {
+  &.animate-in { animation-fill-mode: forwards; }
+}
+[data-state="closed"] {
+  &.animate-out { animation-fill-mode: forwards; }
+}
+
+.animate-in {
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+.animate-out {
+  animation-duration: 200ms;
+  animation-timing-function: ease-in;
+}
+
+.fade-in-0 { animation-name: fade-in-0; }
+.fade-out-0 { animation-name: fade-out-0; }
+.zoom-in-95 { animation-name: zoom-in-95; }
+.zoom-out-95 { animation-name: zoom-out-95; }
+.slide-in-from-left { animation-name: slide-in-from-left; }
+.slide-in-from-right { animation-name: slide-in-from-right; }
+.slide-in-from-top { animation-name: slide-in-from-top; }
+.slide-in-from-bottom { animation-name: slide-in-from-bottom; }
+.slide-out-to-left { animation-name: slide-out-to-left; }
+.slide-out-to-right { animation-name: slide-out-to-right; }
+.slide-out-to-top { animation-name: slide-out-to-top; }
+.slide-out-to-bottom { animation-name: slide-out-to-bottom; }
+.slide-in-from-top-2 { animation-name: slide-in-from-top; }
+.slide-in-from-bottom-2 { animation-name: slide-in-from-bottom; }
+.slide-in-from-left-2 { animation-name: slide-in-from-left; }
+.slide-in-from-right-2 { animation-name: slide-in-from-right; }
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
 }
 
 /* Full-width Chinese punctuation */

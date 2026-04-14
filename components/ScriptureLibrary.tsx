@@ -285,17 +285,18 @@ export default function ScriptureLibrary({
           ) : isListVariant ? (
             <div className="space-y-0 divide-y divide-[#2A2A2A]/10">
               {filtered.map((s) => (
-                <CardD key={s.toh} scripture={s} />
+                <CardD key={s.toh} scripture={s} readPath={`/${variant}/library/read`} />
               ))}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((s) => {
+                const rp = `/${variant}/library/read`;
                 if (variant === "a")
-                  return <CardA key={s.toh} scripture={s} />;
+                  return <CardA key={s.toh} scripture={s} readPath={rp} />;
                 if (variant === "b")
-                  return <CardB key={s.toh} scripture={s} />;
-                return <CardC key={s.toh} scripture={s} />;
+                  return <CardB key={s.toh} scripture={s} readPath={rp} />;
+                return <CardC key={s.toh} scripture={s} readPath={rp} />;
               })}
             </div>
           )}
@@ -358,7 +359,7 @@ export default function ScriptureLibrary({
 }
 
 /* ── Version A Card: Left-border accent ── */
-function CardA({ scripture: s }: { scripture: Scripture }) {
+function CardA({ scripture: s, readPath }: { scripture: Scripture; readPath: string }) {
   return (
     <div className="border-l-4 border-[#B09B4A] pl-6 py-6 bg-white rounded-r-lg hover:shadow-md transition-shadow">
       <div className="flex items-center gap-3 mb-3">
@@ -381,7 +382,7 @@ function CardA({ scripture: s }: { scripture: Scripture }) {
           摘要
         </button>
         <Link
-          href="#"
+          href={readPath}
           className="px-4 py-2 text-sm rounded-md bg-[#BA5B49] text-white hover:bg-[#9A4A3B] transition-colors"
         >
           開始閱讀
@@ -392,7 +393,7 @@ function CardA({ scripture: s }: { scripture: Scripture }) {
 }
 
 /* ── Version B Card: Top-border gold, pill buttons ── */
-function CardB({ scripture: s }: { scripture: Scripture }) {
+function CardB({ scripture: s, readPath }: { scripture: Scripture; readPath: string }) {
   return (
     <div
       className="flex flex-col bg-white shadow-sm hover:shadow-md transition-shadow rounded-b-lg p-6 group"
@@ -418,7 +419,7 @@ function CardB({ scripture: s }: { scripture: Scripture }) {
           摘要
         </button>
         <Link
-          href="#"
+          href={readPath}
           className="px-4 py-2 text-sm rounded-full bg-[#00438C] text-white hover:bg-[#002F63] transition-colors"
         >
           開始閱讀
@@ -429,7 +430,7 @@ function CardB({ scripture: s }: { scripture: Scripture }) {
 }
 
 /* ── Version C Card: Color top-bar, rounded ── */
-function CardC({ scripture: s }: { scripture: Scripture }) {
+function CardC({ scripture: s, readPath }: { scripture: Scripture; readPath: string }) {
   const accent = s.collection === "甘珠爾" ? "#C23B22" : "#1B2D5A";
 
   return (
@@ -462,7 +463,7 @@ function CardC({ scripture: s }: { scripture: Scripture }) {
             摘要
           </button>
           <Link
-            href="#"
+            href={readPath}
             className="px-4 py-2 text-sm rounded-lg text-white transition-colors"
             style={{ backgroundColor: accent }}
           >
@@ -475,7 +476,7 @@ function CardC({ scripture: s }: { scripture: Scripture }) {
 }
 
 /* ── Version D Card: Minimal list with seal-stamp Toh ── */
-function CardD({ scripture: s }: { scripture: Scripture }) {
+function CardD({ scripture: s, readPath }: { scripture: Scripture; readPath: string }) {
   return (
     <div className="py-10 group">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
@@ -514,7 +515,7 @@ function CardD({ scripture: s }: { scripture: Scripture }) {
               摘要
             </button>
             <Link
-              href="#"
+              href={readPath}
               className="px-4 py-2 text-sm bg-[#2A2A2A] text-[#F5F2ED] hover:bg-[#1A1A1A] transition-colors tracking-wider"
             >
               開始閱讀

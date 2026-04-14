@@ -1,10 +1,12 @@
+"use client";
+
 import { Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import * as SliderPrimitive from "@radix-ui/react-slider";
-import { type ContentLanguage, type SecondaryLanguage } from "@/data/scriptures";
+import { type ContentLanguage, type SecondaryLanguage } from "@/data/reader-scriptures";
 
 export type BackgroundMode = "white" | "sepia" | "dark";
 export type ParallelLayout = "side-by-side" | "stacked";

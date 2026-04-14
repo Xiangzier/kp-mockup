@@ -1,6 +1,8 @@
+"use client";
+
 import { AlertCircle, RefreshCw, Home, FileQuestion } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface ErrorStateProps {
@@ -76,11 +78,11 @@ export const ErrorState = ({
           </Button>
         )}
         
-        <Button 
+        <Button
           asChild
           className="min-h-[44px] gap-2"
         >
-          <Link to="/" aria-label="返回首頁">
+          <Link href="/" aria-label="返回首頁">
             <Home className="h-4 w-4" aria-hidden="true" />
             返回首頁
           </Link>

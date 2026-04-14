@@ -1,13 +1,15 @@
-import { ChevronLeft, ChevronRight, BookOpen, BookText, Sparkles, Loader2, RefreshCw } from "lucide-react";
+"use client";
+
+import { ChevronLeft, ChevronRight, BookOpen, BookText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { BackgroundMode } from "@/components/ReaderSettings";
-import type { Footnote, GlossaryItem } from "@/data/scriptures";
+import { type BackgroundMode } from "@/components/reader/ReaderSettings";
+import type { Footnote, GlossaryItem } from "@/data/reader-scriptures";
 
-export type PanelTab = "footnotes" | "glossary" | "ai";
+export type PanelTab = "footnotes" | "glossary";
 
 interface FootnotesPanelProps {
   isOpen: boolean;
@@ -21,11 +23,6 @@ interface FootnotesPanelProps {
   onGlossaryClick?: (term: string) => void;
   activeTab?: PanelTab;
   onTabChange?: (tab: PanelTab) => void;
-  // AI translation props
-  selectedText?: string;
-  translationResult?: string;
-  isTranslating?: boolean;
-  onRetranslate?: () => void;
 }
 
 const getBackgroundStyles = (mode: BackgroundMode) => {
@@ -89,10 +86,6 @@ function PanelContent({
   onGlossaryClick,
   activeTab = "footnotes",
   onTabChange,
-  selectedText,
-  translationResult,
-  isTranslating,
-  onRetranslate,
 }: Omit<FootnotesPanelProps, "isOpen" | "onToggle">) {
   const styles = getBackgroundStyles(backgroundMode);
 
@@ -104,7 +97,7 @@ function PanelContent({
         className="flex flex-col h-full min-h-0"
       >
         <div className={cn("border-b px-2 py-2 shrink-0", styles.border)}>
-          <TabsList className={cn("w-full grid grid-cols-3 h-9", styles.background)}>
+          <TabsList className={cn("w-full grid grid-cols-2 h-9", styles.background)}>
             <TabsTrigger
               value="footnotes"
               className={cn(
@@ -124,16 +117,6 @@ function PanelContent({
             >
               <BookText className="h-3.5 w-3.5" />
               詞彙
-            </TabsTrigger>
-            <TabsTrigger
-              value="ai"
-              className={cn(
-                "text-xs gap-1 data-[state=active]:shadow-none rounded-md transition-colors",
-                activeTab === "ai" ? styles.tabActive : styles.tabInactive,
-              )}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              AI助手
             </TabsTrigger>
           </TabsList>
         </div>
@@ -217,65 +200,6 @@ function PanelContent({
             </ScrollArea>
           </TabsContent>
 
-          <TabsContent value="ai" className="absolute inset-0 m-0 overflow-hidden flex flex-col">
-            <ScrollArea className="flex-1">
-              <div className="p-4 space-y-4">
-                {!selectedText ? (
-                  <div className={cn("text-center py-12 space-y-3", styles.muted)}>
-                    <Sparkles className="h-8 w-8 mx-auto opacity-50" />
-                    <p className="text-sm">選取經文後點擊「AI翻譯」</p>
-                    <p className="text-xs opacity-70">可翻譯藏文或解釋中文內容</p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="space-y-2">
-                      <p className={cn("text-xs font-medium", styles.muted)}>選取的文字</p>
-                      <div
-                        className={cn(
-                          "p-3 rounded-lg border text-sm leading-relaxed",
-                          styles.quoteBg,
-                          styles.quoteBorder,
-                          styles.text,
-                        )}
-                      >
-                        「{selectedText}」
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={onRetranslate}
-                        disabled={isTranslating}
-                        className={cn(
-                          "flex-1 h-8 text-xs gap-1.5",
-                          backgroundMode === "dark" && "border-[#444] hover:bg-[#333]",
-                        )}
-                      >
-                        <RefreshCw className={cn("h-3 w-3", isTranslating && "animate-spin")} />
-                        重新翻譯
-                      </Button>
-                    </div>
-                    <div className="space-y-2">
-                      <p className={cn("text-xs font-medium", styles.muted)}>翻譯結果</p>
-                      <div className={cn("p-3 rounded-lg min-h-[100px]", styles.quoteBg, styles.quoteBorder)}>
-                        {isTranslating ? (
-                          <div className="flex items-center justify-center py-8">
-                            <Loader2 className={cn("h-5 w-5 animate-spin", styles.muted)} />
-                          </div>
-                        ) : translationResult ? (
-                          <p className={cn("text-sm leading-relaxed", styles.text)}>{translationResult}</p>
-                        ) : null}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
-            </ScrollArea>
-            <div className={cn("border-t px-4 py-3 text-center", styles.border)}>
-              <p className={cn("text-xs", styles.muted)}>由 Dharmamitra 提供</p>
-            </div>
-          </TabsContent>
         </div>
       </Tabs>
     </div>

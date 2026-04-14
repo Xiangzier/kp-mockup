@@ -1,7 +1,9 @@
+"use client";
+
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { BackgroundMode } from "@/components/ReaderSettings";
+import { type BackgroundMode } from "@/components/reader/ReaderSettings";
 
 interface DistractionFreeControlsProps {
   backgroundMode: BackgroundMode;

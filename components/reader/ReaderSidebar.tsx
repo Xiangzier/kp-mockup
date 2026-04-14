@@ -1,7 +1,9 @@
+"use client";
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { BackgroundMode } from "@/components/ReaderSettings";
+import { type BackgroundMode } from "@/components/reader/ReaderSettings";
 import {
   Sheet,
   SheetContent,

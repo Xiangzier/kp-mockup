@@ -1,8 +1,10 @@
+"use client";
+
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Headphones, Play, Pause, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { type BackgroundMode } from "@/components/ReaderSettings";
+import { type BackgroundMode } from "@/components/reader/ReaderSettings";
 
 interface AudioPlayerProps {
   audioUrl: string;
@@ -112,7 +114,7 @@ export function AudioMiniBar({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
-  const hideTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const barRef = useRef<HTMLDivElement>(null);
 
   // Auto-hide in distraction-free mode

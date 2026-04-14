@@ -1,9 +1,13 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface LotusTransitionProps {
   isActive: boolean;
   onComplete: () => void;
+  backgroundColor?: string;
+  textColor?: string;
 }
 
 const OPENING_VERSE = `無上甚深微妙法
@@ -11,7 +15,7 @@ const OPENING_VERSE = `無上甚深微妙法
 我今見聞得受持
 願解如來真實義`;
 
-export const LotusTransition = ({ isActive, onComplete }: LotusTransitionProps) => {
+export const LotusTransition = ({ isActive, onComplete, backgroundColor, textColor }: LotusTransitionProps) => {
   const [phase, setPhase] = useState<"enter" | "hold" | "exit" | "done">("enter");
 
   useEffect(() => {
@@ -47,8 +51,10 @@ export const LotusTransition = ({ isActive, onComplete }: LotusTransitionProps) 
 
   return (
     <div
+      style={{ backgroundColor: backgroundColor || undefined, color: textColor || undefined }}
       className={cn(
-        "fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background transition-opacity duration-700",
+        "fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-700",
+        !backgroundColor && "bg-background",
         phase === "enter" && "opacity-0",
         phase === "hold" && "opacity-100",
         phase === "exit" && "opacity-0",
@@ -72,7 +78,7 @@ export const LotusTransition = ({ isActive, onComplete }: LotusTransitionProps) 
           viewBox="0 0 120 120"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="text-primary"
+          className={textColor ? "" : "text-primary"}
           aria-hidden="true"
         >
           {/* Center petal */}
@@ -147,7 +153,7 @@ export const LotusTransition = ({ isActive, onComplete }: LotusTransitionProps) 
           phase === "exit" && "-translate-y-4 opacity-0"
         )}
       >
-        <pre className="whitespace-pre-line text-lg leading-loose tracking-widest text-foreground/80 md:text-xl">
+        <pre className={cn("whitespace-pre-line text-lg leading-loose tracking-widest md:text-xl", textColor ? "opacity-80" : "text-foreground/80")}>
           {OPENING_VERSE}
         </pre>
       </div>

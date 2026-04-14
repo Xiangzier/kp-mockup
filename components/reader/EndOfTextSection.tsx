@@ -1,15 +1,22 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { ExternalLink, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { scriptures, getDisplayTitle, type Scripture } from "@/data/scriptures";
+import {
+  scriptures,
+  getDisplayTitle,
+  type Scripture,
+} from "@/data/reader-scriptures";
 import { textConnections } from "@/data/connections";
 import { getRelatedResources } from "@/data/relatedResources";
 import { cn } from "@/lib/utils";
-import type { BackgroundMode } from "@/components/ReaderSettings";
+import type { BackgroundMode } from "@/components/reader/ReaderSettings";
 
 interface EndOfTextSectionProps {
   scripture: Scripture;
   backgroundMode: BackgroundMode;
+  versionPath?: string;
 }
 
 const getLinkColor = (mode: BackgroundMode) => {
@@ -64,7 +71,12 @@ function SubSection({
 }) {
   return (
     <div className={cn("pt-6 mt-6 border-t", getDividerColor(backgroundMode))}>
-      <h3 className={cn("text-sm font-medium tracking-wide mb-4", getMutedColor(backgroundMode))}>
+      <h3
+        className={cn(
+          "text-sm font-medium tracking-wide mb-4",
+          getMutedColor(backgroundMode)
+        )}
+      >
         {title}
       </h3>
       {children}
@@ -72,7 +84,11 @@ function SubSection({
   );
 }
 
-export function EndOfTextSection({ scripture, backgroundMode }: EndOfTextSectionProps) {
+export function EndOfTextSection({
+  scripture,
+  backgroundMode,
+  versionPath = "",
+}: EndOfTextSectionProps) {
   const { connectedTexts, id } = scripture;
   const resources = getRelatedResources(id);
 
@@ -84,7 +100,8 @@ export function EndOfTextSection({ scripture, backgroundMode }: EndOfTextSection
   const uniqueRelatedIds = [...new Set(relatedScriptureIds)];
 
   const hasConnectedTexts =
-    connectedTexts?.eighty_four_thousand || (connectedTexts?.cbeta && connectedTexts.cbeta.length > 0);
+    connectedTexts?.eighty_four_thousand ||
+    (connectedTexts?.cbeta && connectedTexts.cbeta.length > 0);
   const hasResources = resources.length > 0;
   const hasRelated = uniqueRelatedIds.length > 0;
 
@@ -92,7 +109,6 @@ export function EndOfTextSection({ scripture, backgroundMode }: EndOfTextSection
 
   return (
     <section className="mt-16">
-
       {/* Related Scriptures */}
       {hasRelated && (
         <SubSection title="相關經典" backgroundMode={backgroundMode}>
@@ -102,14 +118,21 @@ export function EndOfTextSection({ scripture, backgroundMode }: EndOfTextSection
               return (
                 <Link
                   key={rid}
-                  to={`/read/${rid}`}
+                  href={`${versionPath}/library/read`}
                   className={cn(
                     "inline-block rounded-lg border px-4 py-3 text-sm transition-colors hover:bg-current/5",
-                    getDividerColor(backgroundMode),
+                    getDividerColor(backgroundMode)
                   )}
                 >
                   <div className="font-medium">{getDisplayTitle(s)}</div>
-                  <div className={cn("text-xs mt-0.5", getMutedColor(backgroundMode))}>{s.tohoku}</div>
+                  <div
+                    className={cn(
+                      "text-xs mt-0.5",
+                      getMutedColor(backgroundMode)
+                    )}
+                  >
+                    {s.tohoku}
+                  </div>
                 </Link>
               );
             })}
@@ -127,12 +150,23 @@ export function EndOfTextSection({ scripture, backgroundMode }: EndOfTextSection
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn("inline-flex items-center gap-1 text-sm hover:underline", linkColor)}
+                  className={cn(
+                    "inline-flex items-center gap-1 text-sm hover:underline",
+                    linkColor
+                  )}
                 >
                   <span>{resource.title}</span>
-                  <span className={cn("text-xs", getMutedColor(backgroundMode))}>
+                  <span
+                    className={cn(
+                      "text-xs",
+                      getMutedColor(backgroundMode)
+                    )}
+                  >
                     ({typeLabels[resource.type]}
-                    {resource.type === "event" && resource.date && ` · ${formatDate(resource.date)}`})
+                    {resource.type === "event" &&
+                      resource.date &&
+                      ` · ${formatDate(resource.date)}`}
+                    )
                   </span>
                   <ExternalLink className="h-3 w-3 flex-shrink-0 opacity-60" />
                 </a>
@@ -152,9 +186,15 @@ export function EndOfTextSection({ scripture, backgroundMode }: EndOfTextSection
                   href={connectedTexts!.eighty_four_thousand.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn("inline-flex items-center gap-1.5 text-sm hover:underline", linkColor)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 text-sm hover:underline",
+                    linkColor
+                  )}
                 >
-                  <span>84000 英譯：{connectedTexts!.eighty_four_thousand.title_en}</span>
+                  <span>
+                    84000 英譯：
+                    {connectedTexts!.eighty_four_thousand.title_en}
+                  </span>
                   <ExternalLink className="h-3 w-3 flex-shrink-0 opacity-60" />
                 </a>
               </li>
@@ -165,9 +205,14 @@ export function EndOfTextSection({ scripture, backgroundMode }: EndOfTextSection
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn("inline-flex items-center gap-1.5 text-sm hover:underline", linkColor)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 text-sm hover:underline",
+                    linkColor
+                  )}
                 >
-                  <span>CBETA {item.t_number}（{item.translator} 譯）</span>
+                  <span>
+                    CBETA {item.t_number}（{item.translator} 譯）
+                  </span>
                   <ExternalLink className="h-3 w-3 flex-shrink-0 opacity-60" />
                 </a>
               </li>

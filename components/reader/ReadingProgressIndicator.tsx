@@ -1,6 +1,8 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { BackgroundMode } from "@/components/ReaderSettings";
+import { type BackgroundMode } from "@/components/reader/ReaderSettings";
 
 interface ReadingProgressIndicatorProps {
   backgroundMode: BackgroundMode;

@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -8,8 +10,8 @@ import {
   type GlossaryItem,
   getSegmentText,
   isTibetanLanguage,
-} from "@/data/scriptures";
-import { type BackgroundMode, type ParallelLayout } from "@/components/ReaderSettings";
+} from "@/data/reader-scriptures";
+import { type BackgroundMode, type ParallelLayout } from "@/components/reader/ReaderSettings";
 
 interface ParallelTextSegmentProps {
   segment: ScriptureSegment;
@@ -160,7 +162,22 @@ const TextWithFootnotesAndGlossary = ({
     );
   }
 
-  return <>{renderTextWithGlossary(text)}</>;
+  return <>{renderTextWithLineBreaks(text, renderTextWithGlossary)}</>;
+};
+
+/** Split text on newlines and insert <br> elements */
+const renderTextWithLineBreaks = (
+  text: string,
+  renderFn: (t: string) => React.ReactNode
+): React.ReactNode => {
+  const lines = text.split("\n");
+  if (lines.length === 1) return renderFn(text);
+  return lines.map((line, i) => (
+    <span key={i}>
+      {i > 0 && <br />}
+      {renderFn(line)}
+    </span>
+  ));
 };
 
 export const ParallelTextSegment = forwardRef<HTMLDivElement, ParallelTextSegmentProps>(
@@ -230,7 +247,7 @@ export const ParallelTextSegment = forwardRef<HTMLDivElement, ParallelTextSegmen
           lang={secondaryIsTibetan ? "bo" : undefined}
         >
           <SegmentNumber id={segment.id} mode={backgroundMode} />
-          {secondaryText || ""}
+          {renderTextWithLineBreaks(secondaryText || "", (t) => t)}
         </p>
       </div>
     );

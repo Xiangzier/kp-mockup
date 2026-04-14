@@ -1,7 +1,9 @@
+"use client";
+
 import { useCallback } from "react";
 import { parseForeword, type ForewordElement } from "@/lib/forewordParser";
-import type { Footnote } from "@/data/scriptures";
-import type { BackgroundMode } from "@/components/ReaderSettings";
+import type { Footnote } from "@/data/reader-scriptures";
+import type { BackgroundMode } from "@/components/reader/ReaderSettings";
 import { cn } from "@/lib/utils";
 
 interface ForewordSectionProps {
