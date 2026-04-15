@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Noto_Serif_TC, Noto_Sans_TC, Noto_Serif_Tibetan, Source_Sans_3 } from "next/font/google";
+import { Noto_Serif_TC, Noto_Serif_SC, Noto_Sans_TC, Noto_Serif_Tibetan, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
 const notoSerifTC = Noto_Serif_TC({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   variable: "--font-serif-tc",
+  display: "swap",
+});
+
+const notoSerifSC = Noto_Serif_SC({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-serif-sc",
   display: "swap",
 });
 
@@ -43,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${notoSerifTC.variable} ${notoSansTC.variable} ${notoSerifTibetan.variable} ${sourceSans3.variable}`}
+      className={`${notoSerifTC.variable} ${notoSerifSC.variable} ${notoSansTC.variable} ${notoSerifTibetan.variable} ${sourceSans3.variable}`}
     >
       <body className="min-h-screen antialiased">{children}</body>
     </html>

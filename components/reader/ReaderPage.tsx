@@ -28,6 +28,7 @@ import {
   ReaderSettings,
   type BackgroundMode,
   type ParallelLayout,
+  type ParagraphStyle,
 } from "./ReaderSettings";
 import { ParallelTextSegment } from "./ParallelTextSegment";
 import { FootnotesPanel, type PanelTab } from "./FootnotesPanel";
@@ -51,6 +52,22 @@ import {
   type Footnote,
   type GlossaryItem,
 } from "@/data/reader-scriptures";
+
+// ── Helpers ──
+
+const getHtmlLang = (language: ContentLanguage): string => {
+  switch (language) {
+    case "zh_hant_classical":
+    case "zh_hant_modern":
+      return "zh-Hant";
+    case "zh_hans_modern":
+      return "zh-Hans";
+    case "tibetan":
+      return "bo";
+    default:
+      return "zh-Hant";
+  }
+};
 
 // ── Types ──
 
@@ -80,30 +97,31 @@ const DEFAULT_SETTINGS = {
   mainLanguage: "zh_hant_modern" as ContentLanguage,
   secondaryLanguage: "off" as SecondaryLanguage,
   parallelLayout: "side-by-side" as ParallelLayout,
+  paragraphStyle: "modern" as ParagraphStyle,
 };
 
 const getBackgroundStyles = (mode: BackgroundMode) => {
   switch (mode) {
     case "sepia":
       return {
-        background: "bg-[#F5F1E8]",
-        text: "text-[#5C4B37]",
+        background: "bg-[#f8f1e3]",
+        text: "text-[#3d3229]",
         border: "border-[#E5DFD3]",
-        header: "bg-[#F5F1E8]/95",
+        header: "bg-[#f8f1e3]/95",
       };
     case "dark":
       return {
-        background: "bg-[#1A1A1A]",
-        text: "text-[#E5E5E5]",
+        background: "bg-[#121212]",
+        text: "text-[#b0b0b0]",
         border: "border-[#333]",
-        header: "bg-[#1A1A1A]/95",
+        header: "bg-[#121212]/95",
       };
     default:
       return {
-        background: "bg-white",
-        text: "text-[#353432]",
+        background: "bg-[#fafafa]",
+        text: "text-[#1a1a1a]",
         border: "border-[#E5E5E5]",
-        header: "bg-white/95",
+        header: "bg-[#fafafa]/95",
       };
   }
 };
@@ -159,6 +177,9 @@ export default function ReaderPage({
   const [parallelLayout, setParallelLayout] = useState<ParallelLayout>(
     DEFAULT_SETTINGS.parallelLayout
   );
+  const [paragraphStyle, setParagraphStyle] = useState<ParagraphStyle>(
+    DEFAULT_SETTINGS.paragraphStyle
+  );
 
   // Load settings from localStorage on mount
   useEffect(() => {
@@ -172,6 +193,7 @@ export default function ReaderPage({
         if (parsed.mainLanguage) setMainLanguage(parsed.mainLanguage);
         if (parsed.secondaryLanguage) setSecondaryLanguage(parsed.secondaryLanguage);
         if (parsed.parallelLayout) setParallelLayout(parsed.parallelLayout);
+        if (parsed.paragraphStyle) setParagraphStyle(parsed.paragraphStyle);
       }
     } catch {
       // ignore
@@ -189,9 +211,10 @@ export default function ReaderPage({
         mainLanguage,
         secondaryLanguage,
         parallelLayout,
+        paragraphStyle,
       })
     );
-  }, [fontSize, lineHeight, backgroundMode, mainLanguage, secondaryLanguage, parallelLayout]);
+  }, [fontSize, lineHeight, backgroundMode, mainLanguage, secondaryLanguage, parallelLayout, paragraphStyle]);
 
   // Close sidebar on mobile resize
   useEffect(() => {
@@ -254,6 +277,7 @@ export default function ReaderPage({
     setMainLanguage(DEFAULT_SETTINGS.mainLanguage);
     setSecondaryLanguage(DEFAULT_SETTINGS.secondaryLanguage);
     setParallelLayout(DEFAULT_SETTINGS.parallelLayout);
+    setParagraphStyle(DEFAULT_SETTINGS.paragraphStyle);
   };
 
   // ── Footnotes ──
@@ -311,7 +335,7 @@ export default function ReaderPage({
     if (isTitleBlock) return "text-center mb-2 !leading-[inherit]";
     if (isHomage) return "text-center opacity-70 mb-8 mt-10";
     if (isColophon) return "text-sm opacity-60 text-center mt-2";
-    return "text-justify mb-4";
+    return "mb-4";
   };
 
   const handleSegmentClick = (segmentId: number) => {
@@ -382,10 +406,10 @@ export default function ReaderPage({
   const headerBtnClass = cn(
     "h-11 min-h-[44px] px-3 gap-1.5",
     backgroundMode === "sepia"
-      ? "text-[#5C4B37] hover:text-[#3D3225] hover:bg-[#E5DFD3]"
+      ? "text-[#3d3229] hover:text-[#2a221b] hover:bg-[#E5DFD3]"
       : backgroundMode === "dark"
-        ? "text-[#E5E5E5] hover:text-white hover:bg-[#333]"
-        : `hover:bg-[#F5F5F5]`
+        ? "text-[#b0b0b0] hover:text-white hover:bg-[#333]"
+        : `hover:bg-[#F0F0F0]`
   );
 
   const headerBtnStyle =
@@ -631,6 +655,8 @@ export default function ReaderPage({
                 onMainLanguageChange={setMainLanguage}
                 onSecondaryLanguageChange={setSecondaryLanguage}
                 onParallelLayoutChange={setParallelLayout}
+                paragraphStyle={paragraphStyle}
+                onParagraphStyleChange={setParagraphStyle}
                 onReset={handleReset}
                 open={settingsOpen}
                 onOpenChange={setSettingsOpen}
@@ -695,21 +721,27 @@ export default function ReaderPage({
             isDistractionFree
               ? "px-8 sm:px-12 md:px-20 py-16 md:py-24 max-w-[900px]"
               : "px-4 sm:px-6 py-8 md:py-16",
-            !isDistractionFree &&
-              (secondaryLanguage !== "off"
-                ? "max-w-[900px]"
-                : "max-w-[700px]")
+            !isDistractionFree && secondaryLanguage !== "off" && "max-w-[900px]"
           )}
+          style={
+            !isDistractionFree && secondaryLanguage === "off"
+              ? { maxWidth: `${Math.max(fontSize, 14) * 38}px` }
+              : undefined
+          }
         >
           <div
             className={cn(
-              "font-serif transition-colors duration-300",
+              "font-serif scripture-text transition-colors duration-300",
+              paragraphStyle === "bookish" && "bookish",
               bgStyles.text
             )}
+            lang={getHtmlLang(mainLanguage)}
             style={{
-              fontSize: `${Math.max(fontSize, 16)}px`,
+              fontSize: `${Math.max(fontSize, 14)}px`,
               lineHeight: lineHeight,
-              fontFamily: "var(--font-serif-tc), var(--font-serif-tibetan), serif",
+              fontFamily: mainLanguage === "zh_hans_modern"
+                ? "var(--font-serif-sc), var(--font-serif-tibetan), serif"
+                : "var(--font-serif-tc), var(--font-serif-tibetan), serif",
             }}
           >
             {/* Foreword */}

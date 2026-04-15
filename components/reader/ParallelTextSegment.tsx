@@ -12,6 +12,7 @@ import {
   isTibetanLanguage,
 } from "@/data/reader-scriptures";
 import { type BackgroundMode, type ParallelLayout } from "@/components/reader/ReaderSettings";
+import { addInterScriptSpacing } from "@/lib/textUtils";
 
 interface ParallelTextSegmentProps {
   segment: ScriptureSegment;
@@ -75,7 +76,33 @@ const SegmentNumber = ({ id, mode }: { id: number; mode: BackgroundMode }) => (
   </span>
 );
 
+const getLangAttr = (language: ContentLanguage | SecondaryLanguage): string | undefined => {
+  switch (language) {
+    case "zh_hant_classical":
+    case "zh_hant_modern":
+      return "zh-Hant";
+    case "zh_hans_modern":
+      return "zh-Hans";
+    case "tibetan":
+      return "bo";
+    default:
+      return undefined;
+  }
+};
+
 const tibetanFontClass = "font-['Noto_Serif_Tibetan',serif]";
+
+const getSerifFont = (language: ContentLanguage | SecondaryLanguage): string | undefined => {
+  switch (language) {
+    case "zh_hans_modern":
+      return "var(--font-serif-sc), var(--font-serif-tibetan), serif";
+    case "zh_hant_classical":
+    case "zh_hant_modern":
+      return "var(--font-serif-tc), var(--font-serif-tibetan), serif";
+    default:
+      return undefined;
+  }
+};
 
 interface TextWithFootnotesAndGlossaryProps {
   text: string;
@@ -94,6 +121,8 @@ const TextWithFootnotesAndGlossary = ({
   onFootnoteClick,
   onGlossaryClick,
 }: TextWithFootnotesAndGlossaryProps) => {
+  // Apply inter-script spacing (CJK ↔ Latin/Tibetan) for mixed-script text
+  const processedText = addInterScriptSpacing(text);
   const footnoteStyles = getFootnoteStyle(mode);
   const glossaryMap = new Map(glossary?.map((item) => [item.term, item]) || []);
   const glossaryTerms = glossary?.map((item) => item.term) || [];
@@ -141,7 +170,7 @@ const TextWithFootnotesAndGlossary = ({
             if (footnotes[0]) onFootnoteClick?.(footnotes[0]);
           }}
         >
-          {renderTextWithGlossary(text)}
+          {renderTextWithGlossary(processedText)}
         </span>
         {footnotes.map((footnote) => (
           <span
@@ -162,7 +191,7 @@ const TextWithFootnotesAndGlossary = ({
     );
   }
 
-  return <>{renderTextWithLineBreaks(text, renderTextWithGlossary)}</>;
+  return <>{renderTextWithLineBreaks(processedText, renderTextWithGlossary)}</>;
 };
 
 /** Split text on newlines and insert <br> elements */
@@ -193,7 +222,8 @@ export const ParallelTextSegment = forwardRef<HTMLDivElement, ParallelTextSegmen
           ref={ref as React.Ref<HTMLParagraphElement>}
           data-segment-id={segment.id}
           className={cn(customStyle, mainIsTibetan && tibetanFontClass)}
-          lang={mainIsTibetan ? "bo" : undefined}
+          lang={getLangAttr(mainLanguage)}
+          style={getSerifFont(mainLanguage) ? { fontFamily: getSerifFont(mainLanguage) } : undefined}
         >
           <TextWithFootnotesAndGlossary
             text={mainText || ""}
@@ -229,7 +259,8 @@ export const ParallelTextSegment = forwardRef<HTMLDivElement, ParallelTextSegmen
         {/* Main language */}
         <p
           className={cn(customStyle, "!mb-0", "md:text-left", mainIsTibetan && tibetanFontClass)}
-          lang={mainIsTibetan ? "bo" : undefined}
+          lang={getLangAttr(mainLanguage)}
+          style={getSerifFont(mainLanguage) ? { fontFamily: getSerifFont(mainLanguage) } : undefined}
         >
           <SegmentNumber id={segment.id} mode={backgroundMode} />
           <TextWithFootnotesAndGlossary
@@ -244,7 +275,8 @@ export const ParallelTextSegment = forwardRef<HTMLDivElement, ParallelTextSegmen
         {/* Secondary language */}
         <p
           className={cn(customStyle, "!mb-0", "md:text-left", secondaryIsTibetan && tibetanFontClass)}
-          lang={secondaryIsTibetan ? "bo" : undefined}
+          lang={getLangAttr(secondaryLanguage)}
+          style={getSerifFont(secondaryLanguage) ? { fontFamily: getSerifFont(secondaryLanguage) } : undefined}
         >
           <SegmentNumber id={segment.id} mode={backgroundMode} />
           {renderTextWithLineBreaks(secondaryText || "", (t) => t)}

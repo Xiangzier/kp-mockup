@@ -5,6 +5,7 @@ import { parseForeword, type ForewordElement } from "@/lib/forewordParser";
 import type { Footnote } from "@/data/reader-scriptures";
 import type { BackgroundMode } from "@/components/reader/ReaderSettings";
 import { cn } from "@/lib/utils";
+import { addInterScriptSpacingToHtml } from "@/lib/textUtils";
 
 interface ForewordSectionProps {
   content: string;
@@ -33,7 +34,7 @@ export function ForewordSection({ content, footnotes = [], backgroundMode, onFoo
   if (elements.length === 0) return null;
 
   const quoteStyle = cn(
-    "border-l-2 pl-5 my-4 italic",
+    "border-l-3 pl-5 my-4",
     backgroundMode === "sepia"
       ? "border-[#C4B9A5] text-[#7A6B57]"
       : backgroundMode === "dark"
@@ -99,6 +100,9 @@ function ForewordElement({
     `<sup class="${supStyle}" `
   );
 
+  // Apply inter-script spacing (CJK ↔ Latin/Tibetan thin space insertion)
+  const processedHtml = addInterScriptSpacingToHtml(htmlWithSupStyle);
+
   switch (element.type) {
     case "heading":
       return (
@@ -110,14 +114,15 @@ function ForewordElement({
       return (
         <blockquote
           className={quoteStyle}
-          dangerouslySetInnerHTML={{ __html: htmlWithSupStyle }}
+          style={{ fontFamily: "var(--font-kai)" }}
+          dangerouslySetInnerHTML={{ __html: processedHtml }}
         />
       );
     case "paragraph":
       return (
         <p
-          className="mb-4 text-justify"
-          dangerouslySetInnerHTML={{ __html: htmlWithSupStyle }}
+          className="mb-4"
+          dangerouslySetInnerHTML={{ __html: processedHtml }}
         />
       );
   }
