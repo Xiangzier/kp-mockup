@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-serif-tc: var(--font-serif-tc);
+  --font-serif-sc: var(--font-serif-sc);
   --font-sans-tc: var(--font-sans-tc);
   --font-source-sans: var(--font-source-sans);
 
@@ -46,6 +47,9 @@
   --color-ring: #353432;
   --color-primary: #353432;
   --color-primary-foreground: #ffffff;
+
+  /* Kai (楷體) font stack for root text quotations */
+  --font-kai: "Kaiti TC", "BiauKai", "DFKai-SB", "Kaiti SC", "KaiTi", serif;
 
   /* Animation */
   --animate-fade-in: fade-in 0.3s ease-out;
@@ -184,4 +188,61 @@ body {
 /* Full-width Chinese punctuation */
 :lang(zh) {
   font-feature-settings: "halt" 1;
+}
+
+/* ── Scripture Reader Typography ── */
+
+/* Base scripture text container */
+.scripture-text {
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-autospace: ideograph-alpha ideograph-numeric;
+}
+
+/* Prevent italic on CJK text — italic does not exist in Chinese typography */
+[lang^="zh"] em,
+[lang^="zh"] blockquote,
+[lang^="zh"] cite,
+[lang^="zh"] i,
+[lang^="zh"] .italic {
+  font-style: normal;
+}
+
+/* TC: justified text (characters fill em-square, natural grid) */
+.scripture-text:lang(zh-Hant) {
+  text-align: justify;
+}
+
+/* SC: left-aligned (justified + break-all can misplace punctuation) */
+.scripture-text:lang(zh-Hans) {
+  text-align: left;
+}
+
+/* Default (modern) paragraph style: spacing, no indent */
+.scripture-text p {
+  margin-bottom: 0.75em;
+  text-indent: 0;
+}
+
+/* Bookish mode: 2-character indent, no paragraph spacing (traditional print) */
+.scripture-text.bookish p {
+  text-indent: 2em;
+  margin-bottom: 0;
+}
+
+/* Root text quotations — Kai font for sutra quotes in commentarial texts */
+.scripture-root-text {
+  font-family: var(--font-kai);
+  font-style: normal;
+}
+
+/* Block-level root text quotations */
+.scripture-blockquote {
+  font-family: var(--font-kai);
+  font-style: normal;
+  border-left: 2px solid var(--color-text-muted);
+  padding-left: 1em;
+  margin-left: 0;
+  margin-right: 0;
 }

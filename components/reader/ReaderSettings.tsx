@@ -10,6 +10,7 @@ import { type ContentLanguage, type SecondaryLanguage } from "@/data/reader-scri
 
 export type BackgroundMode = "white" | "sepia" | "dark";
 export type ParallelLayout = "side-by-side" | "stacked";
+export type ParagraphStyle = "modern" | "bookish";
 
 interface ReaderSettingsProps {
   fontSize: number;
@@ -18,6 +19,7 @@ interface ReaderSettingsProps {
   mainLanguage: ContentLanguage;
   secondaryLanguage: SecondaryLanguage;
   parallelLayout: ParallelLayout;
+  paragraphStyle: ParagraphStyle;
   availableLanguages: ContentLanguage[];
   onFontSizeChange: (size: number) => void;
   onLineHeightChange: (height: number) => void;
@@ -25,15 +27,16 @@ interface ReaderSettingsProps {
   onMainLanguageChange: (lang: ContentLanguage) => void;
   onSecondaryLanguageChange: (lang: SecondaryLanguage) => void;
   onParallelLayoutChange: (layout: ParallelLayout) => void;
+  onParagraphStyleChange: (style: ParagraphStyle) => void;
   onReset: () => void;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
 const backgroundOptions: { value: BackgroundMode; label: string; bgClassName: string }[] = [
-  { value: "white", label: "白色", bgClassName: "bg-white border-neutral-200" },
-  { value: "sepia", label: "米色", bgClassName: "bg-[#F5F1E8] border-[#E5DFD3]" },
-  { value: "dark", label: "深色", bgClassName: "bg-[#1A1A1A] border-[#333]" },
+  { value: "white", label: "白色", bgClassName: "bg-[#fafafa] border-neutral-200" },
+  { value: "sepia", label: "米色", bgClassName: "bg-[#f8f1e3] border-[#E5DFD3]" },
+  { value: "dark", label: "深色", bgClassName: "bg-[#121212] border-[#333]" },
 ];
 
 const languageLabels: Record<ContentLanguage, string> = {
@@ -49,53 +52,53 @@ const getSheetStyles = (mode: BackgroundMode) => {
   switch (mode) {
     case "sepia":
       return {
-        container: "bg-[#F5F1E8] border-[#E5DFD3]",
-        text: "text-[#5C4B37]",
+        container: "bg-[#f8f1e3] border-[#E5DFD3]",
+        text: "text-[#3d3229]",
         muted: "text-[#8B7355]",
         border: "border-[#E5DFD3]",
         sliderTrack: "#D4C9B8",
         sliderRange: "#8B7355",
-        sliderThumb: "#5C4B37",
+        sliderThumb: "#3d3229",
         buttonBg: "#E5DFD3",
         buttonHover: "#D4C9B8",
         buttonBorder: "#C4B9A8",
-        buttonText: "#5C4B37",
-        closeButton: "text-[#5C4B37] hover:text-[#3D3225] hover:bg-[#E5DFD3]",
+        buttonText: "#3d3229",
+        closeButton: "text-[#3d3229] hover:text-[#2a221b] hover:bg-[#E5DFD3]",
         selectedBg: "#D4C9B8",
         selectedBorder: "#8B7355",
       };
     case "dark":
       return {
-        container: "bg-[#1A1A1A] border-[#333]",
-        text: "text-[#E5E5E5]",
-        muted: "text-[#999]",
+        container: "bg-[#121212] border-[#333]",
+        text: "text-[#b0b0b0]",
+        muted: "text-[#888]",
         border: "border-[#333]",
         sliderTrack: "#333",
         sliderRange: "#888",
-        sliderThumb: "#E5E5E5",
+        sliderThumb: "#b0b0b0",
         buttonBg: "#333",
         buttonHover: "#444",
         buttonBorder: "#555",
-        buttonText: "#E5E5E5",
-        closeButton: "text-[#E5E5E5] hover:text-white hover:bg-[#333]",
+        buttonText: "#b0b0b0",
+        closeButton: "text-[#b0b0b0] hover:text-white hover:bg-[#333]",
         selectedBg: "#444",
         selectedBorder: "#888",
       };
     default:
       return {
-        container: "bg-white border-[#E5E5E5]",
-        text: "text-[#353432]",
+        container: "bg-[#fafafa] border-[#E5E5E5]",
+        text: "text-[#1a1a1a]",
         muted: "text-[#666]",
         border: "border-[#E5E5E5]",
         sliderTrack: "#E5E5E5",
         sliderRange: "#353432",
         sliderThumb: "#353432",
-        buttonBg: "#FFFFFF",
-        buttonHover: "#F5F5F5",
+        buttonBg: "#fafafa",
+        buttonHover: "#F0F0F0",
         buttonBorder: "#E5E5E5",
-        buttonText: "#353432",
-        closeButton: "text-[#353432] hover:text-[#1A1A1A] hover:bg-[#F5F5F5]",
-        selectedBg: "#F5F5F5",
+        buttonText: "#1a1a1a",
+        closeButton: "text-[#1a1a1a] hover:text-[#000] hover:bg-[#F0F0F0]",
+        selectedBg: "#F0F0F0",
         selectedBorder: "#353432",
       };
   }
@@ -146,6 +149,7 @@ export function ReaderSettings({
   mainLanguage,
   secondaryLanguage,
   parallelLayout,
+  paragraphStyle,
   availableLanguages,
   onFontSizeChange,
   onLineHeightChange,
@@ -153,6 +157,7 @@ export function ReaderSettings({
   onMainLanguageChange,
   onSecondaryLanguageChange,
   onParallelLayoutChange,
+  onParagraphStyleChange,
   onReset,
   open,
   onOpenChange,
@@ -167,10 +172,10 @@ export function ReaderSettings({
           className={cn(
             "h-11 min-h-[44px] px-3 gap-1.5",
             backgroundMode === "sepia"
-              ? "text-[#5C4B37] hover:text-[#3D3225] hover:bg-[#E5DFD3]"
+              ? "text-[#3d3229] hover:text-[#2a221b] hover:bg-[#E5DFD3]"
               : backgroundMode === "dark"
-                ? "text-[#E5E5E5] hover:text-white hover:bg-[#333]"
-                : "text-[#353432] hover:text-[#1A1A1A] hover:bg-[#F5F5F5]",
+                ? "text-[#b0b0b0] hover:text-white hover:bg-[#333]"
+                : "text-[#1a1a1a] hover:text-[#000] hover:bg-[#F0F0F0]",
           )}
           aria-label="開啟設定 (按 S)"
         >
@@ -308,7 +313,7 @@ export function ReaderSettings({
               <ThemedSlider
                 value={[fontSize]}
                 onValueChange={([value]) => onFontSizeChange(value)}
-                min={16}
+                min={14}
                 max={28}
                 step={1}
                 trackColor={styles.sliderTrack}
@@ -338,6 +343,34 @@ export function ReaderSettings({
                 thumbColor={styles.sliderThumb}
               />
               <span className={cn("text-sm", styles.muted)}>寬鬆</span>
+            </div>
+          </div>
+
+          {/* Paragraph Style (Bookish Mode) */}
+          <div className="space-y-4">
+            <Label className={cn("text-base font-medium", styles.text)}>段落樣式</Label>
+            <div className="flex gap-2">
+              {([
+                { value: "modern" as ParagraphStyle, label: "現代（間距）" },
+                { value: "bookish" as ParagraphStyle, label: "經典（縮排）" },
+              ]).map((option) => (
+                <button
+                  key={option.value}
+                  onClick={() => onParagraphStyleChange(option.value)}
+                  className={cn(
+                    "flex-1 py-3 px-2 rounded-lg border-2 text-sm font-medium transition-all",
+                    paragraphStyle === option.value
+                      ? "ring-2 ring-[#F6DB3C] ring-offset-2 ring-offset-transparent border-[#F6DB3C]/50"
+                      : cn(styles.border, "hover:opacity-80")
+                  )}
+                  style={{
+                    backgroundColor: paragraphStyle === option.value ? styles.selectedBg : styles.buttonBg,
+                    color: styles.buttonText,
+                  }}
+                >
+                  {option.label}
+                </button>
+              ))}
             </div>
           </div>
 
